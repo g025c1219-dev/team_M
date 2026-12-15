@@ -45,8 +45,35 @@ canvas{image-rendering:pixelated}
 .res{text-align:center;margin-top:18px;display:flex;flex-direction:column;gap:8px;align-items:center}
 .res b{font-size:2rem;color:var(--ye);text-shadow:3px 3px 0 #000}.res span{color:var(--mu)}
 :focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+
+/* 古びたゲームセンター風タイトル画面 */
+#title-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;overflow:auto;background:radial-gradient(ellipse at center,rgba(105,65,35,.18),transparent 58%),repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 2px,transparent 2px 5px),#100e0c}
+#title-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,rgba(0,0,0,.78) 100%),repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,190,90,.025) 3px 4px);box-shadow:inset 0 0 90px #000}
+.title-box{position:relative;width:min(100%,470px);padding:28px 22px 24px;background:linear-gradient(135deg,rgba(255,255,255,.035),transparent 35%),repeating-linear-gradient(0deg,#29221b 0 4px,#241d17 4px 8px);border:7px ridge #786044;outline:2px solid #17110d;box-shadow:0 0 0 5px #080706,0 0 0 9px #493725,0 18px 45px #000,inset 0 0 35px rgba(0,0,0,.9)}
+.title-box:before,.title-box:after{content:"✦";position:absolute;color:#9a7548;font-size:14px;text-shadow:1px 1px #000;top:8px}
+.title-box:before{left:10px}.title-box:after{right:10px}
+.title-logo{font-size:clamp(2.5rem,10vw,3.8rem);line-height:1.12;color:#e0a84f;letter-spacing:.02em;margin:8px 0 14px;text-shadow:2px 2px 0 #5a281d,4px 4px 0 #170d09,0 0 13px rgba(224,168,79,.3);transform:rotate(-1deg)}
+.title-icon{font-size:2.8rem;margin:12px 0;filter:sepia(.7) saturate(.65);opacity:.85}
+.title-copy{color:#b9a58a;line-height:1.9;margin:0 0 22px;text-shadow:1px 2px #000;font-size:.9rem}
+#game-start{position:relative;font:inherit;font-size:1.05rem;letter-spacing:.04em;padding:15px 18px;border:4px ridge #b18a55;color:#f2d49a;background:linear-gradient(#713d2b,#48251c);cursor:pointer;box-shadow:0 5px 0 #160d09,0 0 15px rgba(190,112,54,.18),inset 0 0 12px #1b0e09;text-shadow:2px 2px #170a07}
+#game-start:hover{background:linear-gradient(#875039,#5a3022);color:#ffe2a7}
+#game-start:active{transform:translateY(4px);box-shadow:0 1px 0 #160d09,inset 0 0 12px #1b0e09}
+.title-foot{color:#92734d;font-size:.72rem;letter-spacing:.12em;margin:18px 0 0;text-shadow:1px 1px #000}
+.title-kicker{display:inline-block;border-top:1px solid #725538;border-bottom:1px solid #725538;padding:5px 12px;margin:0 0 4px;color:#b28b57}
+
 </style></head>
-<body><main>
+<body>
+<div id="title-screen">
+  <div class="title-box">
+    <p class="title-kicker">★ OLD SCHOOL GAME CENTER ★</p>
+    <div class="title-icon">🕹️</div>
+    <h1 class="title-logo">RANDOM<br>ARCADE</h1>
+    <p class="title-copy">INSERT COIN TO CONTINUE...<br>放課後のゲームセンターへようこそ。<br>友達と、勝負しよう。</p>
+    <button id="game-start" type="button">▶ INSERT COIN / START</button>
+    <p class="title-foot">NO. 001 ・ EST. 1998 ・ PLAY AGAIN</p>
+  </div>
+</div>
+<main>
 <h1>RANDOM ARCADE</h1>
 <p class="sub">1対1でランダムな1ゲームを同じ条件で競います。部屋コードを空欄にすると、待っている誰かとマッチします。</p>
 <section id="on"><b>オンライン対戦</b><div class="row"><input id="nm" placeholder="名前" maxlength="8"><input id="rc" placeholder="部屋コード(空欄で誰とでも)" maxlength="12" style="width:150px"><button class="btn" id="jn">対戦相手を探す</button></div><p id="st" class="note"></p></section>
@@ -195,28 +222,56 @@ $('#d').innerHTML=`${cur+1}. ${G[cur].n}<small>${G[cur].d}</small>`;G[cur].run()
 const O={on:false,ws:null,u:'',name:''};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const send=o=>O.ws&&O.ws.readyState==1&&O.ws.send(JSON.stringify(o));
-function begin(d){O.on=true;cur=d.g|0;
+function showMatchScreen(active){
+  document.querySelector('main > h1').style.display=active?'none':'';
+  document.querySelectorAll('main > .sub').forEach(el=>el.style.display=active?'none':'');
+  $('#on').style.display=active?'none':'';
+  $('#nav').style.display=active?'none':'';
+  $('#d').style.display=active?'none':'';
+}
+function returnLobby(){
+  O.on=false;
+  showMatchScreen(false);
+  $('#st').textContent=`累計ポイント：${O.points||0}pt　次の相手を探せます。`;
+  h('<div class="vs">次の対戦を始めよう！</div><p class="note">名前を確認して「対戦相手を探す」を押してください。</p>');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function begin(d){O.on=true;cur=d.g|0;showMatchScreen(true);
 document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('on',j==cur));
 $('#d').innerHTML=`${cur+1}. ${G[cur].n}<small>${G[cur].d}</small>`;
 clr();h(`<div class="vs">3秒後に開始…<br>${G[cur].n}</div>`);to(()=>start(cur,d.seed|0),3000)}
-function result(d){const el=$('#rk');if(!el)return;
-el.innerHTML=`<b>${d.tie?'引き分け':d.me?'あなたの勝ち！':'あなたの負け'}</b>`+d.a.map(x=>`<span>${esc(x.n)}　${+x.v}${O.u}</span>`).join('')+
-`<span>勝ち数　${d.wins.map(esc).join(' / ')}</span><button class="btn" onclick="send({t:'next'});this.disabled=true;this.textContent='相手を待っています…'">次のゲーム（ランダム）</button>`}
-$('#jn').onclick=()=>{const st=$('#st');O.name=$('#nm').value.trim()||'名無し';
-const code=$('#rc').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g,'');
-if(O.ws)O.ws.close();let ws;
-try{ws=O.ws=new WebSocket(location.origin.replace(/^http/,'ws'))}catch(e){st.textContent='サーバーに接続できません';return}
-st.textContent='接続中…';
-ws.onopen=()=>send({t:'join',name:O.name,code});
-ws.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}
-if(d.t=='wait')st.textContent=code?`部屋「${code}」で相手を待っています…`:'対戦相手を探しています…';
-else if(d.t=='start'){st.textContent='対戦中：相手は '+d.opp;begin(d)}
-else if(d.t=='result')result(d);
-else if(d.t=='left'){st.textContent='相手が退出しました。もう一度探してください。';O.on=false}};
-ws.onerror=()=>st.textContent='サーバーに接続できません';
-ws.onclose=()=>{if(O.ws===ws)O.on=false}};
+function result(d){
+  O.on=false;O.points=Number(d.points)||0;
+  const won=d.tie?'引き分け':d.me?'あなたの勝ち！':'あなたの負け';
+  const gain=Number(d.gain)||0;
+  h(`<div class="vs">RESULT</div><div class="res"><b>${won}</b>${d.a.map(x=>`<span>${esc(x.n)}　${+x.v}${O.u}</span>`).join('')}<span>今回の獲得ポイント：+${gain}pt</span><span>累計ポイント：${O.points}pt</span><button class="btn" id="back-lobby">マッチング画面に戻る</button></div>`);
+  $('#back-lobby').onclick=returnLobby;
+}
+$('#jn').onclick=()=>{
+  const st=$('#st');O.name=$('#nm').value.trim()||'名無し';
+  const code=$('#rc').value.trim().toLowerCase().replace(/[^a-z0-9_.-]/g,'');
+  const joinMessage={t:'join',name:O.name,code};
+  const attach=ws=>{
+    O.ws=ws;
+    ws.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}
+      if(d.t=='wait'){O.points=Number(d.points)||O.points||0;st.textContent=(code?`部屋「${code}」で相手を待っています…`:'対戦相手を探しています…')+`（${O.points}pt）`;}
+      else if(d.t=='start'){O.points=Number(d.points)||O.points||0;st.textContent='対戦中：相手は '+d.opp;begin(d)}
+      else if(d.t=='result')result(d);
+      else if(d.t=='left'){O.on=false;showMatchScreen(false);st.textContent='相手が退出しました。もう一度探してください。'}
+    };
+    ws.onerror=()=>st.textContent='サーバーに接続できません';
+    ws.onclose=()=>{if(O.ws===ws)O.on=false};
+    if(ws.readyState===1)send(joinMessage);else ws.onopen=()=>send(joinMessage);
+  };
+  if(O.ws&&O.ws.readyState===1){st.textContent='対戦相手を探しています…';send(joinMessage);}
+  else {
+    st.textContent='サーバーに接続中…';
+    let ws;try{ws=new WebSocket(location.origin.replace(/^http/,'ws'));}catch(e){st.textContent='サーバーに接続できません';return;}
+    attach(ws);
+  }
+};
 $('#nav').innerHTML=G.map((g,i)=>`<button onclick="O.on=false;start(${i})">${g.n}</button>`).join('');
-start(0);
+$('#game-start').onclick=()=>{$('#title-screen').style.display='none';start(0)};
 </script></body></html>
 
 
