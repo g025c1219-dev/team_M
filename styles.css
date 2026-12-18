@@ -1,0 +1,56 @@
+:root{--bg:#1a1c2c;--ink:#f4f4f4;--card:#29366f;--ac:#ef7d57;--ac2:#38b764;--mu:#94b0c2;--ln:#566c86;--cy:#41a6f6;--ye:#ffcd75;--gr:#a7f070;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(#222640 2px,transparent 2px),linear-gradient(90deg,#222640 2px,transparent 2px);background-size:16px 16px;color:var(--ink);font-family:"DotGothic16","Hiragino Maru Gothic ProN","Yu Gothic",monospace;min-height:100vh;-webkit-font-smoothing:none}
+main{max-width:520px;margin:0 auto;padding:22px 16px 44px}
+h1{font-size:2rem;font-weight:400;margin:0 0 10px;color:var(--ye);letter-spacing:.06em;text-shadow:3px 3px 0 #b13e53,6px 6px 0 #000}
+.sub{color:var(--mu);margin:0 0 14px;font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+nav button{font:inherit;font-size:.9rem;padding:7px 11px;border:3px solid #000;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 #000}
+nav button:hover{background:#3b5dc9}
+nav button.on{background:var(--ye);color:var(--bg)}
+#d{margin:0 0 10px;color:var(--ye);font-size:1.1rem}
+#d small{display:block;color:var(--mu);font-size:.85rem}
+#stage{background:var(--card);border:4px solid var(--ink);padding:16px;min-height:340px;box-shadow:6px 6px 0 #000}
+#on{background:#333c57;border:4px solid var(--ink);padding:14px;margin-bottom:18px;box-shadow:6px 6px 0 #000}
+#on b{color:var(--gr)}
+#on input{width:105px}#on .row{margin-top:8px}
+.hud{display:flex;justify-content:space-between;margin:0 0 12px;color:var(--gr);font-size:1.05rem;text-shadow:2px 2px 0 #000}
+.grid{display:grid;gap:10px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px}
+button{font:inherit;color:inherit;touch-action:manipulation}
+.cell{aspect-ratio:1;font-size:1.8rem;border:3px solid var(--ink);background:#333c57;color:#fff;cursor:pointer;padding:0;box-shadow:inset -4px -4px 0 #1a1c2c,3px 3px 0 #000}
+.cell:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 #1a1c2c}
+.cell.done{background:var(--ac2);color:var(--bg)}
+.row .cell{width:90px}
+.btn,.big{border:3px solid #000;color:var(--bg);cursor:pointer;background:var(--ac);box-shadow:inset -4px -4px 0 #b13e53,4px 4px 0 #000}
+.btn{padding:11px 18px;font-size:1.05rem}
+.big{width:100%;height:240px;font-size:1.6rem}
+.btn:active,.big:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 #b13e53}
+.btn:disabled,.big:disabled{opacity:.5}
+.row.pad{gap:6px}.row.pad .btn{flex:1;padding:14px 0;font-size:1.3rem}
+.vs{font-size:1.5rem;text-align:center;padding:26px 0;color:var(--ye);text-shadow:3px 3px 0 #000}
+.word{font-size:4rem;text-align:center;padding:16px 0;text-shadow:3px 3px 0 #000}
+.note{color:var(--mu);font-size:.85rem;text-align:center}
+input{font:inherit;font-size:1.05rem;width:120px;padding:9px;border:3px solid var(--ink);background:var(--bg);color:#fff;text-align:center;border-radius:0}
+input::placeholder{color:var(--mu);font-size:.8rem}
+canvas{image-rendering:pixelated}
+.res{text-align:center;margin-top:18px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.res b{font-size:2rem;color:var(--ye);text-shadow:3px 3px 0 #000}.res span{color:var(--mu)}
+:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+
+/* 古びたゲームセンター風タイトル画面 */
+#title-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;overflow:auto;background:radial-gradient(ellipse at center,rgba(105,65,35,.18),transparent 58%),repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 2px,transparent 2px 5px),#100e0c}
+#title-screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,rgba(0,0,0,.78) 100%),repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,190,90,.025) 3px 4px);box-shadow:inset 0 0 90px #000}
+.title-box{position:relative;width:min(100%,470px);padding:28px 22px 24px;background:linear-gradient(135deg,rgba(255,255,255,.035),transparent 35%),repeating-linear-gradient(0deg,#29221b 0 4px,#241d17 4px 8px);border:7px ridge #786044;outline:2px solid #17110d;box-shadow:0 0 0 5px #080706,0 0 0 9px #493725,0 18px 45px #000,inset 0 0 35px rgba(0,0,0,.9)}
+.title-box:before,.title-box:after{content:"✦";position:absolute;color:#9a7548;font-size:14px;text-shadow:1px 1px #000;top:8px}
+.title-box:before{left:10px}.title-box:after{right:10px}
+.title-logo{font-size:clamp(2.5rem,10vw,3.8rem);line-height:1.12;color:#e0a84f;letter-spacing:.02em;margin:8px 0 14px;text-shadow:2px 2px 0 #5a281d,4px 4px 0 #170d09,0 0 13px rgba(224,168,79,.3);transform:rotate(-1deg)}
+.title-icon{font-size:2.8rem;margin:12px 0;filter:sepia(.7) saturate(.65);opacity:.85}
+.title-copy{color:#b9a58a;line-height:1.9;margin:0 0 22px;text-shadow:1px 2px #000;font-size:.9rem}
+#game-start{position:relative;font:inherit;font-size:1.05rem;letter-spacing:.04em;padding:15px 18px;border:4px ridge #b18a55;color:#f2d49a;background:linear-gradient(#713d2b,#48251c);cursor:pointer;box-shadow:0 5px 0 #160d09,0 0 15px rgba(190,112,54,.18),inset 0 0 12px #1b0e09;text-shadow:2px 2px #170a07}
+#game-start:hover{background:linear-gradient(#875039,#5a3022);color:#ffe2a7}
+#game-start:active{transform:translateY(4px);box-shadow:0 1px 0 #160d09,inset 0 0 12px #1b0e09}
+.title-foot{color:#92734d;font-size:.72rem;letter-spacing:.12em;margin:18px 0 0;text-shadow:1px 1px #000}
+.title-kicker{display:inline-block;border-top:1px solid #725538;border-bottom:1px solid #725538;padding:5px 12px;margin:0 0 4px;color:#b28b57}
